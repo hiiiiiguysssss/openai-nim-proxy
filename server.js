@@ -60,6 +60,7 @@ const MODEL_MAPPING = {
   'gpt-oss':       'openai/gpt-oss-20b',
   'vision':        'meta/llama-3.2-90b-vision-instruct',
   'vision-fast':   'meta/llama-3.2-11b-vision-instruct',
+  'm3.1': 'minimaxai/minimax-m3.1-flash'
 };
 
 const FALLBACK_MODELS = [
