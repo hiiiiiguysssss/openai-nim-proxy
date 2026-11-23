@@ -281,17 +281,8 @@ app.post('/v1/chat/completions', async (req, res) => {
     const primaryModel = MODEL_MAPPING[model] || 'nvidia/nemotron-3.5-lightning-30b-a3b';
 const modelChain = [primaryModel, ...FALLBACK_MODELS];
 
-// Inject formatting reminder into last user message
-const messagesWithReminder = [...messages];
-const lastUserIdx = messagesWithReminder.map(m => m.role).lastIndexOf('user');
-if (lastUserIdx !== -1) {
-  messagesWithReminder[lastUserIdx] = {
-    ...messagesWithReminder[lastUserIdx],
-    content: messagesWithReminder[lastUserIdx].content + '\n\n[IMPORTANT FORMATTING RULE: You MUST write in multiple separate paragraphs. NEVER write one continuous block of text. Start a new paragraph every 2-3 sentences. Put a blank line between every paragraph. Dialogue must be in its own paragraph. Actions must be in their own paragraph. Descriptions must be in their own paragraph. This is mandatory.]'  };
-}
-
 const baseRequest = {
-  messages: messagesWithReminder,
+  messages,
   temperature: temperature ?? 0.7,
   max_tokens: Math.min(max_tokens ?? 8192, MAX_TOKENS_LIMIT),
   stream: stream || false,
