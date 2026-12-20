@@ -47,27 +47,22 @@ validateConfig();
 // ─── Model Mapping ─────────────────────────────────────────────────────────
 
 const MODEL_MAPPING = {
-  'gpt-4o':        'deepseek-ai/deepseek-v4.1-flash',
-  'gpt-4':         'nvidia/nemotron-3-ultra-550b-a55b',
+const MODEL_MAPPING = {
+  'gpt-4o':        'thinkingmachines/inkling-2-small',
+  'gpt-4':         'stepfun-ai/step-5-preview',
   'gpt-4-flash':   'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'gpt-3.5-turbo': 'nvidia/nemotron-3-super-120b-a12b',
-  'gpt-3.5':       'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  'gpt-3.5-turbo': 'nvidia/nemotron-3.5-bolt-e4b',
+  'gpt-3.5':       'thinkingmachines/inkling-2-mini',
   'step':          'stepfun-ai/step-5-preview',
   'glm':           'z-ai/glm-5-3-flash',
-  'gemma':         'google/gemma-4-31b-it',
-  'gemma-fast':    'google/diffusiongemma-26b-a4b-it',
-  'glimmer':       'meta/muse-glimmer-30b',
-  'gpt-oss':       'openai/gpt-oss-20b',
-  'vision':        'meta/llama-3.2-90b-vision-instruct',
-  'vision-fast':   'meta/llama-3.2-11b-vision-instruct',
-  'm3.1': 'minimaxai/minimax-m3.1-flash'
+  'm3.1':          'minimaxai/minimax-m3.1-flash',
+  'kimi':          'moonshotai/kimi-k3.1-pro',
+  'ultra':         'nvidia/nemotron-3-ultra-550b-a55b',
 };
 
 const FALLBACK_MODELS = [
   'nvidia/nemotron-3.5-lightning-30b-a3b',
-  'nvidia/nemotron-3-super-120b-a12b',
-  'google/gemma-4-31b-it',
-  'openai/gpt-oss-20b'
+  'nvidia/nemotron-3.5-bolt-e4b'
 ];
 
 // ─── Middleware ─────────────────────────────────────────────────────────────
