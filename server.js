@@ -47,7 +47,6 @@ validateConfig();
 // ─── Model Mapping ─────────────────────────────────────────────────────────
 
 const MODEL_MAPPING = {
-const MODEL_MAPPING = {
   'gpt-4o':        'thinkingmachines/inkling-2-small',
   'gpt-4':         'stepfun-ai/step-5-preview',
   'gpt-4-flash':   'nvidia/nemotron-3.5-lightning-30b-a3b',
